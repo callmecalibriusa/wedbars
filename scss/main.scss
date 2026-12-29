@@ -1,0 +1,26 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+body { background: $paper; color: $ink; font-family: 'Onest', system-ui, sans-serif; }
+.topbar {
+  background: $ink; color: white; padding: 2rem 0;
+  h1 { font-weight: 800; font-size: 2.5rem; @include from(768px) { font-size: 4rem; } }
+  .progress-bar { background: $marker; }
+}
+.path {
+  padding-left: 1.5rem;
+  li {
+    border-left: 4px solid #cbd3e6; padding: .25rem 0 .25rem .5rem;
+    &.done { border-color: $success; button::after { content: ' ✓'; color: $success; } }
+  }
+  button {
+    border: 0; background: none; color: inherit; text-align: left; padding: .5rem;
+    &[aria-current='true'] { background: $marker; font-weight: 600; }
+    &:focus-visible { outline: 3px solid $cobalt; }
+  }
+}
+.lesson {
+  h3 { font-size: 1.15rem; margin-top: 2rem; }
+  pre { background: $ink; color: white; padding: 1rem; border-radius: .5rem; }
+}
+.btn-primary { --bs-btn-bg: #{$cobalt}; --bs-btn-border-color: #{$cobalt}; }
